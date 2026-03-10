@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地下电力管廊施工安全AI视觉管控系统</title>
+
+<style>
+/* ================= 全局 ================= */
+body{
+    font-family:'Microsoft YaHei',sans-serif;
+    margin:0;
+    padding:0;
+    background:url("./背景图.png") no-repeat center center fixed;
+    background-size:cover;
+    color:#e6f1ff;
+}
+
+.container{
+    width:100%;
+    max-width:1200px;
+    margin:0 auto;
+    padding:20px;
+}
+
+/* ================= 顶部 ================= */
+.top-nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.logo-title{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo{
+    height:50px;
+}
+
+.system-title{
+    font-size:24px;
+    font-weight:bold;
+    color:#00f0ff;
+}
+
+.current-date{
+    font-size:16px;
+}
+
+/* ================= Tabs ================= */
+.tab-bar{
+    display:flex;
+    margin-top:20px;
+    border:1px solid #00f0ff;
+}
+
+.tab-item{
+    flex:1;
+    text-align:center;
+    padding:12px 0;
+    cursor:pointer;
+    border-right:1px solid #00f0ff;
+    background:rgba(0,0,0,0.5);
+    transition:0.3s;
+}
+
+.tab-item:last-child{
+    border-right:none;
+}
+
+.tab-item.active{
+    background:#00f0ff;
+    color:#000;
+    font-weight:bold;
+}
+
+/* ================= 内容区 ================= */
+.info-content{
+    margin-top:20px;
+    padding:25px;
+    background:rgba(0,0,0,0.5);
+    border:1px solid #00f0ff;
+    border-radius:10px;
+}
+
+.tab-content{
+    display:none;
+}
+
+.tab-content.active{
+    display:block;
+}
+
+.tab-content li{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:12px;
+    font-size:18px;
+}
+
+.arrow{
+    width:18px;
+}
+
+/* ================= 核心功能纵向优化（大图版） ================= */
+.core-wrapper{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:40px;
+    padding-top:10px;
+}
+
+.function-module{
+    width:100%;
+    max-width:900px;       /* 模块宽度更大 */
+    background:rgba(0,0,0,0.45);
+    border-radius:12px;
+    box-shadow:0 0 30px rgba(0,240,255,0.3);
+    padding:30px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    transition:0.3s;
+}
+
+.function-module:hover{
+    box-shadow:0 0 50px rgba(0,240,255,0.6);
+    transform:translateY(-5px);
+}
+
+.function-header{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+}
+
+.function-icon{
+    width:60px;
+}
+
+.function-text h3{
+    margin:0;
+    font-size:22px;
+    color:#00f0ff;
+}
+
+.function-text p{
+    margin-top:8px;
+    font-size:16px;
+    line-height:1.6;
+}
+
+/* 核心改动：图片占模块全宽 */
+.function-image{
+    width:100%;
+    max-width:none;
+    margin:20px 0 0 0;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+/* ================= 联系我们 ================= */
+.contact-wrapper{
+    text-align:center;
+}
+
+.contact-title{
+    font-size:26px;
+    color:#00f0ff;
+}
+
+.contact-desc{
+    margin:10px 0;
+}
+
+.decor-line{
+    margin:10px 0;
+    color:#00f0ff;
+    letter-spacing:10px;
+}
+
+.contact-info{
+    margin-top:10px;
+    line-height:28px;
+}
+
+/* ================= 底部图片 ================= */
+.bottom-image{
+    margin-top:30px;
+    text-align:center;
+}
+
+.bottom-image img{
+    width:100%;
+    border-radius:10px;
+}
+
+/* ================= 响应式 ================= */
+@media (max-width:768px){
+    .system-title{
+        font-size:18px;
+    }
+
+    .tab-bar{
+        flex-wrap:wrap;
+    }
+
+    .tab-item{
+        flex:1 1 50%;
+        border-bottom:1px solid #00f0ff;
+    }
+
+    .function-module{
+        max-width:100%;
+        padding:20px;
+    }
+
+    .function-image{
+        max-width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- 顶部 -->
+    <div class="top-nav">
+        <div class="logo-title">
+            <img src="./项目标志.png" class="logo">
+            <span class="system-title">地下电力管廊施工安全AI视觉管控系统</span>
+        </div>
+        <div class="current-date">2026.2.1</div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tab-bar">
+        <div class="tab-item active" data-target="system-intro">系统简介</div>
+        <div class="tab-item" data-target="innovation">创新点</div>
+        <div class="tab-item" data-target="core-functions">核心功能</div>
+        <div class="tab-item" data-target="system-advantages">系统优势</div>
+        <div class="tab-item" data-target="contact-us">联系我们</div>
+    </div>
+
+    <!-- 内容 -->
+    <div class="info-content">
+
+        <ul id="system-intro" class="tab-content active">
+            <li><img src="./右箭头.png" class="arrow">建设地下电力管廊是当今城市新型电力系统的重要举措，其施工安全监测与预警是确保工程顺利进行和保障后期运维安全的关键环节。</li>
+            <li><img src="./右箭头.png" class="arrow">系统采用 Transformer、YOLO 以及人脸识别技术等多种人工智能视觉技术，结合物联网、大数据、边缘计算等，对施工现场全时段、无死角的实时精准监控，做到全面智能监测与即时预警、实时数据汇聚与立体可视化、高效数据管理与可靠信息支持。</li>
+        </ul>
+
+        <ul id="innovation" class="tab-content">
+            <li><img src="./右箭头.png" class="arrow">基于人工智能技术实现 24 小时无间断、无死角的精准实时监控，全面保障施工现场的安全；</li>
+            <li><img src="./右箭头.png" class="arrow">实时统计报警信息，系统能够迅速捕捉与报警信息相关的违规行为，并通过直观的图像展示给管理人员，便于立即识别潜在风险；</li>
+            <li><img src="./右箭头.png" class="arrow">立体呈现施工状态，汇聚前端感知数据，以立体化的方式呈现管廊施工状态，帮助管理人员快速掌握现场全局。</li>
+        </ul>
+
+        <!-- 核心功能 -->
+        <div id="core-functions" class="tab-content">
+            <div class="core-wrapper">
+
+                <div class="function-module">
+                    <div class="function-header">
+                        <img src="./图标1.png" class="function-icon">
+                        <div class="function-text">
+                            <h3>安全帽佩戴监测</h3>
+                            <p>识别工作人员是否正确佩戴安全帽，保障施工安全。</p>
+                        </div>
+                    </div>
+                    <img src="./3-1.png" class="function-image clickable">
+                </div>
+
+                <div class="function-module">
+                    <div class="function-header">
+                        <img src="./图标2.png" class="function-icon">
+                        <div class="function-text">
+                            <h3>灭火器摆放监测</h3>
+                            <p>实时监控灭火器位置与数量，确保随时可用。</p>
+                        </div>
+                    </div>
+                    <img src="./3-2.png" class="function-image clickable">
+                </div>
+
+                <div class="function-module">
+                    <div class="function-header">
+                        <img src="./图标3.png" class="function-icon">
+                        <div class="function-text">
+                            <h3>抽烟监测功能</h3>
+                            <p>识别施工现场抽烟行为并自动报警。</p>
+                        </div>
+                    </div>
+                    <img src="./3-3.png" class="function-image clickable">
+                </div>
+
+                <div class="function-module">
+                    <div class="function-header">
+                        <img src="./图标4.png" class="function-icon">
+                        <div class="function-text">
+                            <h3>人员越界检测功能</h3>
+                            <p>未经授权越界自动报警并保存违规记录。</p>
+                        </div>
+                    </div>
+                    <img src="./3-4.png" class="function-image clickable">
+                </div>
+
+            </div>
+        </div>
+
+        <ul id="system-advantages" class="tab-content">
+            <li><img src="./右箭头.png" class="arrow">系统能够实时汇聚前端感知信息，将管廊施工状态、安全设备监测预警信息及异常情况变动等关键数据以 “一张图” 的形式立体呈现给管理人员，使得管理人员能够一目了然地掌握施工现场的全局情况，快速识别并响应潜在问题，提高了管理效率和决策准确性。</li>
+            <li><img src="./右箭头.png" class="arrow">系统收集的监测数据具有高度的可取性、可控性、可用性和可靠性。管理人员可以方便地查询、分析和利用这些数据，为施工安全管理提供有力的信息支持。同时，系统的数据管理和存储机制也确保了数据的完整性和安全性，为施工项目的长期管理和优化提供了坚实的基础。</li>
+        </ul>
+
+        <div id="contact-us" class="tab-content">
+            <div class="contact-wrapper">
+                <h2 class="contact-title">联系我们</h2>
+                <p class="contact-desc">了解更多关于地下电力管廊施工安全 AI 视觉管控系统的信息</p>
+                <div class="decor-line">● ● ●</div>
+                <div class="contact-info">
+                    山东省烟台市莱山区山东工商学院<br>
+                    15949974930<br>
+                    zhaofeng1016@126.com
+                </div>
+                <div class="decor-line">● ● ●</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="bottom-image" id="bottom-image">
+        <img src="./组 6.png">
+    </div>
+
+</div>
+
+<script>
+// Tab 切换
+const tabs=document.querySelectorAll('.tab-item');
+const contents=document.querySelectorAll('.tab-content');
+const bottomImage=document.getElementById('bottom-image');
+
+tabs.forEach(tab=>{
+    tab.addEventListener('click',()=>{
+        tabs.forEach(t=>t.classList.remove('active'));
+        tab.classList.add('active');
+
+        const target=tab.dataset.target;
+
+        contents.forEach(c=>{
+            c.classList.remove('active');
+            if(c.id===target){
+                c.classList.add('active');
+            }
+        });
+
+        if(target==="system-intro"||target==="innovation"||target==="system-advantages"){
+            bottomImage.style.display="block";
+        }else{
+            bottomImage.style.display="none";
+        }
+    });
+});
+
+// 图片放大
+const modal=document.createElement("div");
+modal.style.cssText="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:none;justify-content:center;align-items:center;z-index:9999;";
+const modalImg=document.createElement("img");
+modalImg.style.maxWidth="90%";
+modalImg.style.maxHeight="90%";
+modal.appendChild(modalImg);
+document.body.appendChild(modal);
+
+document.querySelectorAll(".clickable").forEach(img=>{
+    img.addEventListener("click",()=>{
+        modal.style.display="flex";
+        modalImg.src=img.src;
+    });
+});
+
+modal.addEventListener("click",()=>{
+    modal.style.display="none";
+});
+</script>
+
+</body>
+</html>
